@@ -21,8 +21,17 @@ func main() {
 		return
 	}
 
+	// Split banner into lines
 	lines := strings.Split(string(data), "\n")
 
-	fmt.Println("Total lines in file:", len(lines))
-	fmt.Println("Input:", input)
+	char := rune(input[0]) // First character
+
+	index := (int(char) - 32) * 9
+
+	fmt.Println("Character:", string(char))
+	fmt.Println("Starting index:", index)
+
+	for i := 0; i < 8; i++ {
+		fmt.Println(lines[index+i])
+	}
 }
