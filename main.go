@@ -7,6 +7,7 @@ import (
 )
 
 func main() {
+	// Validate input
 	if len(os.Args) < 2 {
 		fmt.Println("Invalid input")
 		return
@@ -24,14 +25,12 @@ func main() {
 	// Split banner into lines
 	lines := strings.Split(string(data), "\n")
 
-	char := rune(input[0]) // First character
-
-	index := (int(char) - 32) * 9
-
-	fmt.Println("Character:", string(char))
-	fmt.Println("Starting index:", index)
-
-	for i := 0; i < 8; i++ {
-		fmt.Println(lines[index+i])
+	// Printing the asci art
+	for i := 0; i < 8; i++ { // Loop over each row (height of each character)
+		for _, char := range input {
+			index := (int(char) - 32) * 9
+			fmt.Print(lines[index+i])
+		}
+		fmt.Println()
 	}
 }
