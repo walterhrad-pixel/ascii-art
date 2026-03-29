@@ -3,6 +3,7 @@ package main
 import (
 	"fmt"
 	"os"
+	"strings"
 )
 
 func main() {
@@ -20,7 +21,8 @@ func main() {
 		return
 	}
 
-	fmt.Println("File loaded succesfully!")
+	lines := strings.Split(string(data), "\n")
+
+	fmt.Println("Total lines in file:", len(lines))
 	fmt.Println("Input:", input)
-	fmt.Println("File size:", len(data))
 }
