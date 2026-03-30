@@ -38,7 +38,7 @@ func main() {
 		// Print the asci art
 		for i := 0; i < 8; i++ {
 			for _, char := range word { // Loop over each row (height of each character)
-				index := (int(char) - 32) * 9
+				index := (int(char) - 32) * 9 + 1
 				fmt.Print(lines[index+i])
 			}
 			fmt.Println()
